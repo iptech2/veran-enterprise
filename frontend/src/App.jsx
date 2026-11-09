@@ -49,74 +49,43 @@ import AdminRoute from "./components/AdminRoute";
 
 import Footer from "./components/Footer";
 import InstallPrompt from "./components/InstallPrompt";
+import ActivityPopup from "./components/ActivityPopup";
 
 function App() {
   return (
     <Router>
-
       {/* VERAN PWA INSTALLATION BANNER */}
       <InstallPrompt />
 
-      <Routes>
+      {/* RANDOM SIMULATED ACTIVITY NOTIFICATIONS */}
+      <ActivityPopup />
 
+      <Routes>
         {/* ================= PUBLIC ================= */}
 
-        <Route
-          path="/"
-          element={<Home />}
-        />
+        <Route path="/" element={<Home />} />
 
-        <Route
-          path="/about"
-          element={<About />}
-        />
+        <Route path="/about" element={<About />} />
 
-        <Route
-          path="/contact"
-          element={<Contact />}
-        />
+        <Route path="/contact" element={<Contact />} />
 
-        <Route
-          path="/faq"
-          element={<FAQ />}
-        />
+        <Route path="/faq" element={<FAQ />} />
 
-        <Route
-          path="/terms"
-          element={<Terms />}
-        />
+        <Route path="/terms" element={<Terms />} />
 
-        <Route
-          path="/privacy"
-          element={<Privacy />}
-        />
+        <Route path="/privacy" element={<Privacy />} />
 
         {/* ================= AUTH ================= */}
 
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+        <Route path="/register" element={<Register />} />
 
-        <Route
-          path="/verify/:token"
-          element={<VerifyEmail />}
-        />
+        <Route path="/verify/:token" element={<VerifyEmail />} />
 
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        <Route
-          path="/reset-password/:token"
-          element={<ResetPassword />}
-        />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* ================= USER ================= */}
 
@@ -259,15 +228,10 @@ function App() {
 
         {/* ================= 404 ================= */}
 
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
-
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
-
     </Router>
   );
 }

@@ -61,14 +61,16 @@ app.use("/api/investments", require("./routes/investmentRoutes"));
 app.use("/api/referrals", require("./routes/referralRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
-app.use("/api/manual-deposits",require("./routes/manualDepositRoutes"));
+app.use("/api/manual-deposits", require("./routes/manualDepositRoutes"));
+
+/* PUBLIC ACTIVITY FEED */
+app.use("/api/activity", require("./routes/activityRoutes"));
 
 /* ==========================
    MPESA ROUTES
 ========================== */
 
 app.use("/api/mpesa", require("./routes/mpesaRoutes"));
-
 
 /* ==========================
    HEALTH CHECK
