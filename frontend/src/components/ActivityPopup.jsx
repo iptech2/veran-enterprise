@@ -35,8 +35,8 @@ const phoneNumbers = [
   "070X XXX 931",
 ];
 
-const investmentAmounts = [5000, 8000, 10000, 15000, 20000];
-const withdrawalAmounts = [1000, 1500, 2000, 3500, 5000];
+const investmentAmounts = [5000, 8000, 10000, 15000, 20000, 25000, 600, 40000, 50000, 500, 100];
+const withdrawalAmounts = [1000, 15000, 2500, 40000, 5000, 8000, 10000, 15000, 20000,560.7600,1100];
 
 const randomItem = (items) =>
   items[Math.floor(Math.random() * items.length)];
