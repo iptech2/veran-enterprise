@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -11,18 +10,26 @@ require("./utils/investmentCron");
 const app = express();
 
 /* ==========================
-   MIDDLEWARE
+   CORS CONFIGURATION
 ========================== */
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://veran-enterprise.vercel.app",
+  "https://scholarise.co.ke",
+  "https://www.scholarise.co.ke",
+];
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://veran-enterprise.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
+
+/* ==========================
+   MIDDLEWARE
+========================== */
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -63,7 +70,10 @@ app.use("/api/users", require("./routes/userRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/manual-deposits", require("./routes/manualDepositRoutes"));
 
-/* PUBLIC ACTIVITY FEED */
+/* ==========================
+   PUBLIC ACTIVITY FEED
+========================== */
+
 app.use("/api/activity", require("./routes/activityRoutes"));
 
 /* ==========================
@@ -89,7 +99,7 @@ app.get("/", (req, res) => {
 });
 
 /* ==========================
-   404
+   404 HANDLER
 ========================== */
 
 app.use((req, res) => {
