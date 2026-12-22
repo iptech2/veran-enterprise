@@ -1,9 +1,8 @@
-
 {
   "id": "/",
-  "name": "Veran Enterprise",
-  "short_name": "Veran",
-  "description": "Manage your Veran Enterprise account, wallet and investments.",
+  "name": "Scholarise Enterprise",
+  "short_name": "Scholarise",
+  "description": "Manage your Scholarise Enterprise account, wallet and investments.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

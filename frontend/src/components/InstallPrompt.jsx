@@ -16,7 +16,7 @@ export default function InstallPrompt() {
     if (isInstalled) return;
 
     const dismissed =
-      sessionStorage.getItem("veran-install-dismissed");
+      sessionStorage.getItem("scholarise-install-dismissed");
 
     if (dismissed) return;
 
@@ -81,7 +81,7 @@ export default function InstallPrompt() {
     setShowPrompt(false);
 
     sessionStorage.setItem(
-      "veran-install-dismissed",
+      "scholarise-install-dismissed",
       "true"
     );
   };
@@ -117,11 +117,11 @@ export default function InstallPrompt() {
 
               <div>
                 <div className="fw-bold text-dark">
-                  Install Veran Enterprise
+                  Install Scholarise Enterprise
                 </div>
 
                 <small className="text-secondary">
-                  Access Veran easily from your device.
+                  Access Scholarise easily from your device.
                 </small>
               </div>
             </div>
@@ -161,12 +161,12 @@ export default function InstallPrompt() {
             style={{ maxWidth: 400 }}
           >
             <h5 className="fw-bold">
-              Install Veran Enterprise
+              Install Scholarise Enterprise
             </h5>
 
             {isIOS ? (
               <>
-                <p>1. Open Veran in Safari.</p>
+                <p>1. Open Scholarise in Safari.</p>
                 <p>2. Tap the Share button.</p>
                 <p>3. Select "Add to Home Screen".</p>
                 <p>4. Tap "Add".</p>
@@ -174,7 +174,7 @@ export default function InstallPrompt() {
             ) : (
               <>
                 <p>
-                  Open Veran in Google Chrome and follow
+                  Open Scholarise in Google Chrome and follow
                   these steps:
                 </p>
                 <p>
@@ -201,204 +201,3 @@ export default function InstallPrompt() {
     </>
   );
 }
-
-
-
-// import { useEffect, useState } from "react";
-// import {
-//   FaDownload,
-//   FaTimes,
-//   FaCheckCircle
-// } from "react-icons/fa";
-
-// export default function InstallPrompt() {
-//   const [installEvent, setInstallEvent] = useState(null);
-//   const [showPrompt, setShowPrompt] = useState(false);
-//   const [message, setMessage] = useState("");
-//   const [isInstalled, setIsInstalled] = useState(false);
-
-//   useEffect(() => {
-//     const standalone =
-//       window.matchMedia("(display-mode: standalone)").matches ||
-//       window.navigator.standalone === true;
-
-//     if (standalone) {
-//       setIsInstalled(true);
-//       return;
-//     }
-
-//     if (
-//       sessionStorage.getItem("veran-install-dismissed") === "true"
-//     ) {
-//       return;
-//     }
-
-//     const handleBeforeInstall = (event) => {
-//       event.preventDefault();
-//       setInstallEvent(event);
-//     };
-
-//     const handleInstalled = () => {
-//       setIsInstalled(true);
-//       setShowPrompt(false);
-//       setInstallEvent(null);
-//       setMessage("Veran Enterprise installed successfully!");
-//     };
-
-//     window.addEventListener(
-//       "beforeinstallprompt",
-//       handleBeforeInstall
-//     );
-
-//     window.addEventListener(
-//       "appinstalled",
-//       handleInstalled
-//     );
-
-//     setShowPrompt(true);
-
-//     return () => {
-//       window.removeEventListener(
-//         "beforeinstallprompt",
-//         handleBeforeInstall
-//       );
-
-//       window.removeEventListener(
-//         "appinstalled",
-//         handleInstalled
-//       );
-//     };
-//   }, []);
-
-//   const handleInstall = async () => {
-//     if (!installEvent) {
-//       setMessage(
-//         "Veran installation is not currently available. Please try again or use Chrome's installation option."
-//       );
-//       return;
-//     }
-
-//     try {
-//       const deferredPrompt = installEvent;
-
-//       // Open the browser's native installation prompt.
-//       await deferredPrompt.prompt();
-
-//       const choice = await deferredPrompt.userChoice;
-
-//       if (choice.outcome === "accepted") {
-//         setShowPrompt(false);
-//         setMessage("Veran installation started successfully!");
-//       }
-
-//       setInstallEvent(null);
-//     } catch (error) {
-//       console.error("Veran installation error:", error);
-//       setMessage("Unable to start installation. Please try again.");
-//     }
-//   };
-
-//   const dismissPrompt = () => {
-//     setShowPrompt(false);
-
-//     sessionStorage.setItem(
-//       "veran-install-dismissed",
-//       "true"
-//     );
-//   };
-
-//   if (isInstalled || !showPrompt) return null;
-
-//   return (
-//     <>
-//       <div
-//         className="container-fluid px-3 py-3"
-//         style={{
-//           background: "#e8f5ec",
-//           borderBottom: "1px solid #c8e6d0",
-//           position: "relative",
-//           zIndex: 1050
-//         }}
-//       >
-//         <div className="container">
-//           <div className="d-flex align-items-center justify-content-between gap-3">
-
-//             <div className="d-flex align-items-center gap-3">
-//               <div
-//                 className="rounded-3 d-flex align-items-center justify-content-center shadow-sm"
-//                 style={{
-//                   width: 48,
-//                   height: 48,
-//                   minWidth: 48,
-//                   background: "#198754",
-//                   color: "#fff"
-//                 }}
-//               >
-//                 <span className="fw-bold fs-3">V</span>
-//               </div>
-
-//               <div>
-//                 <div className="fw-bold text-dark">
-//                   Veran Enterprise
-//                 </div>
-
-//                 <small className="text-secondary">
-//                   Your investment companion.
-//                 </small>
-//               </div>
-//             </div>
-
-//             <div className="d-flex align-items-center gap-2">
-//               <button
-//                 type="button"
-//                 onClick={handleInstall}
-//                 className="btn btn-success fw-bold px-3"
-//                 style={{ whiteSpace: "nowrap" }}
-//               >
-//                 <FaDownload className="me-2" />
-//                 INSTALL NOW
-//               </button>
-
-//               <button
-//                 type="button"
-//                 onClick={dismissPrompt}
-//                 className="btn btn-link text-secondary p-1"
-//                 aria-label="Close installation banner"
-//               >
-//                 <FaTimes />
-//               </button>
-//             </div>
-
-//           </div>
-//         </div>
-//       </div>
-
-//       {message && (
-//         <div
-//           className="position-fixed bottom-0 start-50 translate-middle-x mb-4 bg-dark text-white rounded-3 shadow p-3"
-//           style={{
-//             zIndex: 3000,
-//             width: "90%",
-//             maxWidth: 400
-//           }}
-//           role="status"
-//         >
-//           <div className="d-flex align-items-center gap-2">
-//             <FaCheckCircle className="text-success" />
-
-//             <small>{message}</small>
-
-//             <button
-//               className="btn btn-sm text-white ms-auto"
-//               onClick={() => setMessage("")}
-//               aria-label="Close message"
-//             >
-//               <FaTimes />
-//             </button>
-//           </div>
-//         </div>
-//       )}
-//     </>
-//   );
-// }
-

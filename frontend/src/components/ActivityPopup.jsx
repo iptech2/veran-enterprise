@@ -35,8 +35,15 @@ const phoneNumbers = [
   "070X XXX 931",
 ];
 
-const investmentAmounts = [5000, 8000, 10000, 15000, 20000, 25000, 600, 40000, 50000, 500, 100];
-const withdrawalAmounts = [1000, 15000, 2500, 40000, 5000, 8000, 10000, 15000, 20000,560.7600,1100];
+const investmentAmounts = [
+  5000, 8000, 10000, 15000, 20000, 25000,
+  600, 40000, 50000, 500, 100
+];
+
+const withdrawalAmounts = [
+  1000, 15000, 2500, 40000, 5000, 8000,
+  10000, 15000, 20000, 560.7600, 1100
+];
 
 const randomItem = (items) =>
   items[Math.floor(Math.random() * items.length)];
@@ -88,7 +95,7 @@ function createSimulatedActivity() {
   if (isInvestment) {
     return {
       type: "investment",
-      title: "Veran Enterprise",
+      title: "Scholarise Enterprise",
       description: `A user invested KES ${formatAmount(
         randomItem(investmentAmounts)
       )} in Growth Plus.`,
@@ -100,7 +107,7 @@ function createSimulatedActivity() {
 
   return {
     type: "withdrawal",
-    title: "Veran Enterprise",
+    title: "Scholarise Enterprise",
     description: `A user withdrew KES ${formatAmount(
       randomItem(withdrawalAmounts)
     )}.`,
@@ -121,7 +128,7 @@ function formatRealActivity(item) {
 
   return {
     type: item.type,
-    title: "Veran Enterprise",
+    title: "Scholarise Enterprise",
     description: isInvestment
       ? `An investor placed KES ${formatAmount(
           item.amount
@@ -275,7 +282,7 @@ function ActivityPopup() {
         <div className="flex-grow-1">
           <div className="d-flex justify-content-between align-items-center mb-1">
             <strong className="text-dark small">
-              Veran Enterprise
+              Scholarise Enterprise
             </strong>
 
             <button

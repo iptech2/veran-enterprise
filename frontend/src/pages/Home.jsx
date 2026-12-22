@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -24,7 +25,6 @@ export default function Home() {
       >
         <div className="container py-4 py-md-5">
           <div className="row align-items-center g-5">
-
             {/* HERO TEXT */}
 
             <div className="col-lg-6">
@@ -35,7 +35,7 @@ export default function Home() {
                   color: "#212529",
                 }}
               >
-                VERAN ENTERPRISE
+                SCHOLARISE ENTERPRISE
               </span>
 
               <h1 className="display-4 fw-bold mb-4">
@@ -91,7 +91,7 @@ export default function Home() {
                 <img
                   src="/logo.png"
                   className="img-fluid"
-                  alt="Veran Enterprise"
+                  alt="Scholarise Enterprise"
                   style={{
                     maxHeight: "320px",
                     objectFit: "contain",
@@ -106,7 +106,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -118,7 +117,6 @@ export default function Home() {
       <section className="py-4">
         <div className="container">
           <div className="row g-3">
-
             <div className="col-md-4">
               <div
                 className="rounded-4 p-4 h-100"
@@ -186,7 +184,6 @@ export default function Home() {
                 </p>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -197,7 +194,6 @@ export default function Home() {
 
       <section className="py-5">
         <div className="container">
-
           <div className="text-center mb-5">
             <span
               className="badge rounded-pill px-3 py-2 mb-2"
@@ -206,14 +202,14 @@ export default function Home() {
                 color: "#0f5132",
               }}
             >
-              WHY VERAN
+              WHY SCHOLARISE
             </span>
 
             <h2
               className="fw-bold"
               style={{ color: "#0f5132" }}
             >
-              Why Choose Veran Enterprise?
+              Why Choose Scholarise Enterprise?
             </h2>
 
             <p className="text-muted">
@@ -223,7 +219,6 @@ export default function Home() {
           </div>
 
           <div className="row g-4">
-
             {/* CARD 1 */}
 
             <div className="col-md-4">
@@ -234,7 +229,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body text-center p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                     style={{
@@ -258,7 +252,6 @@ export default function Home() {
                     Manage your account, wallet and investment
                     activities from one centralized platform.
                   </p>
-
                 </div>
               </div>
             </div>
@@ -273,7 +266,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body text-center p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                     style={{
@@ -297,7 +289,6 @@ export default function Home() {
                     Access available payment services for convenient
                     wallet funding and transactions.
                   </p>
-
                 </div>
               </div>
             </div>
@@ -312,7 +303,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body text-center p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                     style={{
@@ -336,11 +326,9 @@ export default function Home() {
                     Explore available investment packages and choose
                     options that fit your plans.
                   </p>
-
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -356,9 +344,7 @@ export default function Home() {
         }}
       >
         <div className="container">
-
           <div className="text-center mb-5">
-
             <span
               className="badge rounded-pill px-3 py-2 mb-2"
               style={{
@@ -379,18 +365,14 @@ export default function Home() {
             <p className="text-muted">
               Get started in a few simple steps.
             </p>
-
           </div>
 
           <div className="row g-4 text-center">
-
             {/* STEP 1 */}
 
             <div className="col-lg-3">
               <div className="card border-0 shadow-sm rounded-4 h-100">
-
                 <div className="card-body p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
                     style={{
@@ -409,10 +391,10 @@ export default function Home() {
                   </h5>
 
                   <p className="text-muted small mb-0">
-                    Register for your Veran Enterprise account and
-                    complete the required verification.
+                    Register for your Scholarise Enterprise account
+                    using your correct details and a valid email
+                    address.
                   </p>
-
                 </div>
               </div>
             </div>
@@ -421,9 +403,7 @@ export default function Home() {
 
             <div className="col-lg-3">
               <div className="card border-0 shadow-sm rounded-4 h-100">
-
                 <div className="card-body p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
                     style={{
@@ -445,7 +425,6 @@ export default function Home() {
                     Add funds to your wallet using an available
                     payment option.
                   </p>
-
                 </div>
               </div>
             </div>
@@ -454,9 +433,7 @@ export default function Home() {
 
             <div className="col-lg-3">
               <div className="card border-0 shadow-sm rounded-4 h-100">
-
                 <div className="card-body p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
                     style={{
@@ -478,7 +455,6 @@ export default function Home() {
                     Review the available packages and select one
                     that matches your plans.
                   </p>
-
                 </div>
               </div>
             </div>
@@ -487,9 +463,7 @@ export default function Home() {
 
             <div className="col-lg-3">
               <div className="card border-0 shadow-sm rounded-4 h-100">
-
                 <div className="card-body p-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
                     style={{
@@ -511,11 +485,9 @@ export default function Home() {
                     Monitor your investment activities and manage
                     eligible wallet transactions.
                   </p>
-
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -531,9 +503,7 @@ export default function Home() {
         }}
       >
         <div className="container">
-
           <div className="text-center mb-5">
-
             <span
               className="badge rounded-pill px-3 py-2 mb-2"
               style={{
@@ -555,14 +525,13 @@ export default function Home() {
               className="text-muted mx-auto"
               style={{ maxWidth: "650px" }}
             >
-              Veran Enterprise supports convenient payment options
-              to make funding your wallet easier and more accessible.
+              Scholarise Enterprise supports convenient payment
+              options to make funding your wallet easier and more
+              accessible.
             </p>
-
           </div>
 
           <div className="row g-4 justify-content-center">
-
             {/* M-PESA */}
 
             <div className="col-6 col-md-4 col-lg-2">
@@ -573,7 +542,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body p-3">
-
                   <div
                     className="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
                     style={{
@@ -596,7 +564,6 @@ export default function Home() {
                   <small className="text-muted">
                     Mobile Money
                   </small>
-
                 </div>
               </div>
             </div>
@@ -611,7 +578,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body p-3">
-
                   <div
                     className="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
                     style={{
@@ -631,7 +597,6 @@ export default function Home() {
                   <small className="text-muted">
                     Mobile Money
                   </small>
-
                 </div>
               </div>
             </div>
@@ -646,7 +611,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body p-3">
-
                   <div
                     className="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
                     style={{
@@ -666,7 +630,6 @@ export default function Home() {
                   <small className="text-muted">
                     Payment Services
                   </small>
-
                 </div>
               </div>
             </div>
@@ -681,7 +644,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body p-3">
-
                   <div
                     className="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
                     style={{
@@ -704,7 +666,6 @@ export default function Home() {
                   <small className="text-muted">
                     Card Payments
                   </small>
-
                 </div>
               </div>
             </div>
@@ -719,7 +680,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body p-3">
-
                   <div
                     className="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
                     style={{
@@ -739,17 +699,14 @@ export default function Home() {
                   <small className="text-muted">
                     Card Payments
                   </small>
-
                 </div>
               </div>
             </div>
-
           </div>
 
           {/* PAYMENT NOTE */}
 
           <div className="text-center mt-4">
-
             <div
               className="d-inline-flex align-items-center gap-2 px-4 py-3 rounded-pill"
               style={{
@@ -761,13 +718,10 @@ export default function Home() {
 
               <small className="fw-semibold">
                 Available payment options may vary depending on the
-                services currently enabled on the Veran platform.
+                services currently enabled on the Scholarise platform.
               </small>
-
             </div>
-
           </div>
-
         </div>
       </section>
 
@@ -777,9 +731,7 @@ export default function Home() {
 
       <section className="py-5">
         <div className="container">
-
           <div className="text-center mb-5">
-
             <span
               className="badge rounded-pill px-3 py-2 mb-2"
               style={{
@@ -800,11 +752,9 @@ export default function Home() {
             <p className="text-muted">
               Explore our available investment options.
             </p>
-
           </div>
 
           <div className="row g-4">
-
             {/* STARTER */}
 
             <div className="col-lg-4">
@@ -815,7 +765,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body text-center p-4">
-
                   <div className="mb-3 fs-1">
                     🌱
                   </div>
@@ -839,7 +788,6 @@ export default function Home() {
                   </h2>
 
                   <ul className="list-unstyled text-start">
-
                     <li className="mb-3">
                       <span className="text-success">✓</span>{" "}
                       Beginner friendly
@@ -859,7 +807,6 @@ export default function Home() {
                       <span className="text-success">✓</span>{" "}
                       Wallet management
                     </li>
-
                   </ul>
 
                   <Link
@@ -868,7 +815,6 @@ export default function Home() {
                   >
                     Get Started
                   </Link>
-
                 </div>
               </div>
             </div>
@@ -882,7 +828,6 @@ export default function Home() {
                   borderTop: "5px solid #ffc107",
                 }}
               >
-
                 <div
                   className="text-center py-2 fw-bold"
                   style={{
@@ -894,7 +839,6 @@ export default function Home() {
                 </div>
 
                 <div className="card-body text-center p-4">
-
                   <div className="mb-3 fs-1">
                     ⭐
                   </div>
@@ -919,7 +863,6 @@ export default function Home() {
                   </h2>
 
                   <ul className="list-unstyled text-start">
-
                     <li className="mb-3">
                       <span className="text-success">✓</span>{" "}
                       Higher investment limit
@@ -939,7 +882,6 @@ export default function Home() {
                       <span className="text-success">✓</span>{" "}
                       Referral features where applicable
                     </li>
-
                   </ul>
 
                   <Link
@@ -948,7 +890,6 @@ export default function Home() {
                   >
                     Start Investing
                   </Link>
-
                 </div>
               </div>
             </div>
@@ -963,7 +904,6 @@ export default function Home() {
                 }}
               >
                 <div className="card-body text-center p-4">
-
                   <div className="mb-3 fs-1">
                     👑
                   </div>
@@ -988,7 +928,6 @@ export default function Home() {
                   </h2>
 
                   <ul className="list-unstyled text-start">
-
                     <li className="mb-3">
                       <span className="text-success">✓</span>{" "}
                       Larger investment range
@@ -1008,7 +947,6 @@ export default function Home() {
                       <span className="text-success">✓</span>{" "}
                       Access to applicable features
                     </li>
-
                   </ul>
 
                   <Link
@@ -1017,23 +955,18 @@ export default function Home() {
                   >
                     Join Now
                   </Link>
-
                 </div>
               </div>
             </div>
-
           </div>
 
           <div className="text-center mt-4">
-
             <small className="text-muted">
               Investment terms, applicable returns and withdrawal
               conditions are subject to the package selected and
               the terms displayed on the platform.
             </small>
-
           </div>
-
         </div>
       </section>
 
@@ -1043,7 +976,6 @@ export default function Home() {
 
       <section className="py-5">
         <div className="container">
-
           <div
             className="rounded-5 p-4 p-md-5 text-white shadow-sm"
             style={{
@@ -1051,13 +983,9 @@ export default function Home() {
                 "linear-gradient(135deg, #075e54 0%, #128c7e 100%)",
             }}
           >
-
             <div className="row align-items-center g-4">
-
               <div className="col-lg-8">
-
                 <div className="d-flex align-items-center gap-3">
-
                   <div
                     className="rounded-circle d-flex align-items-center justify-content-center"
                     style={{
@@ -1071,7 +999,6 @@ export default function Home() {
                   </div>
 
                   <div>
-
                     <span
                       className="badge rounded-pill mb-2"
                       style={{
@@ -1085,21 +1012,17 @@ export default function Home() {
                     <h3 className="fw-bold mb-1">
                       Join Our WhatsApp Channel
                     </h3>
-
                   </div>
-
                 </div>
 
                 <p className="mt-4 mb-0 text-white-50">
-                  Follow the official Veran Enterprise WhatsApp
+                  Follow the official Scholarise Enterprise WhatsApp
                   Channel for updates, announcements, platform
                   information and other important communication.
                 </p>
-
               </div>
 
               <div className="col-lg-4 text-lg-end">
-
                 <a
                   href={whatsappChannel}
                   target="_blank"
@@ -1108,13 +1031,9 @@ export default function Home() {
                 >
                   💬 Join WhatsApp Channel
                 </a>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
       </section>
 
@@ -1129,9 +1048,7 @@ export default function Home() {
         }}
       >
         <div className="container">
-
           <div className="text-center mb-5">
-
             <h2
               className="fw-bold"
               style={{ color: "#0f5132" }}
@@ -1140,17 +1057,14 @@ export default function Home() {
             </h2>
 
             <p className="text-muted">
-              Everything you need to manage your Veran account
+              Everything you need to manage your Scholarise account
               in one place.
             </p>
-
           </div>
 
           <div className="row g-4">
-
             <div className="col-md-4">
               <div className="text-center p-4">
-
                 <div className="fs-1 mb-3">
                   📱
                 </div>
@@ -1163,13 +1077,11 @@ export default function Home() {
                   Access your account and manage your activities
                   from your device.
                 </p>
-
               </div>
             </div>
 
             <div className="col-md-4">
               <div className="text-center p-4">
-
                 <div className="fs-1 mb-3">
                   💰
                 </div>
@@ -1182,13 +1094,11 @@ export default function Home() {
                   Deposit, monitor your balance and submit eligible
                   withdrawal requests.
                 </p>
-
               </div>
             </div>
 
             <div className="col-md-4">
               <div className="text-center p-4">
-
                 <div className="fs-1 mb-3">
                   📊
                 </div>
@@ -1201,10 +1111,8 @@ export default function Home() {
                   Keep your investment and wallet information
                   organized through your dashboard.
                 </p>
-
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -1221,7 +1129,6 @@ export default function Home() {
         }}
       >
         <div className="container text-center py-3">
-
           <span
             className="badge rounded-pill px-3 py-2 mb-3"
             style={{
@@ -1237,12 +1144,11 @@ export default function Home() {
           </h2>
 
           <p className="lead text-white-50 mb-4">
-            Create your Veran Enterprise account and explore
+            Create your Scholarise Enterprise account and explore
             the platform.
           </p>
 
           <div className="d-flex justify-content-center flex-wrap gap-3">
-
             <Link
               to="/register"
               className="btn btn-lg px-5 rounded-pill fw-semibold"
@@ -1261,9 +1167,7 @@ export default function Home() {
             >
               Login
             </Link>
-
           </div>
-
         </div>
       </section>
 

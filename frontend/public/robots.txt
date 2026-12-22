@@ -1,1 +1,1 @@
-Sitemap: https://veran-enterprise.vercel.app//sitemap.xml 
+Sitemap: https://scholarise.co.ke/sitemap.xml

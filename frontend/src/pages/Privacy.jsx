@@ -6,28 +6,23 @@ export default function Privacy() {
       <Navbar />
 
       <div className="container py-5">
-
         <div className="text-center mb-5">
-          <h1 className="fw-bold">
-            Privacy Policy
-          </h1>
+          <h1 className="fw-bold">Privacy Policy</h1>
 
           <p className="text-muted">
             Your privacy is important to us. This policy explains how
-            Veran Enterprise collects, uses, and protects your
+            Scholarise Enterprise collects, uses, and protects your
             personal information.
           </p>
         </div>
 
         <div className="card shadow border-0">
-
           <div className="card-body">
-
             <h4>1. Information We Collect</h4>
 
             <p>
               We may collect the following information when you use
-              Veran Enterprise:
+              Scholarise Enterprise:
             </p>
 
             <ul>
@@ -66,7 +61,7 @@ export default function Privacy() {
             <h4>4. Fraud and False Information</h4>
 
             <p>
-              Veran Enterprise does not tolerate fraudulent activity,
+              Scholarise Enterprise does not tolerate fraudulent activity,
               false information, impersonation, or attempts to obtain
               money or financial benefits through deception.
             </p>
@@ -137,7 +132,8 @@ export default function Privacy() {
             </p>
 
             <p>
-              <strong>Email:</strong><br />
+              <strong>Email:</strong>
+              <br />
               <a
                 href="mailto:veranenterprise@gmail.com"
                 className="text-decoration-none"
@@ -147,7 +143,8 @@ export default function Privacy() {
             </p>
 
             <p>
-              <strong>WhatsApp:</strong><br />
+              <strong>WhatsApp:</strong>
+              <br />
               <a
                 href="https://wa.me/qr/JSXNIJSUMUP7A1"
                 target="_blank"
@@ -161,13 +158,10 @@ export default function Privacy() {
             <hr />
 
             <p className="text-muted mb-0">
-              Last Updated: August 2026
+              Last Updated: December 2026
             </p>
-
           </div>
-
         </div>
-
       </div>
     </>
   );

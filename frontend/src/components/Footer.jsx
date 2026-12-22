@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 export default function Footer() {
@@ -58,7 +59,7 @@ export default function Footer() {
             <div className="col-lg-3 col-md-6 mb-4">
 
               <h5 className="fw-bold text-white mb-3">
-                Veran Enterprise
+                Scholarise Enterprise
               </h5>
 
               <p className="small text-secondary">
@@ -252,9 +253,9 @@ export default function Footer() {
 
           </div>
 
-          {/* =================================================
+          {/* =====================================================
               PAYMENT INFORMATION
-          ================================================= */}
+          ===================================================== */}
 
           <div
             className="rounded-4 p-3 mt-2 mb-4"
@@ -282,7 +283,7 @@ export default function Footer() {
 
                     <small className="text-secondary">
                       Always verify the payment instructions displayed
-                      on the Veran platform before making a deposit.
+                      on the Scholarise platform before making a deposit.
                     </small>
 
                   </div>
@@ -300,7 +301,7 @@ export default function Footer() {
                     color: "#212529",
                   }}
                 >
-                  Veran Enterprise
+                  Scholarise Enterprise
                 </span>
 
               </div>
@@ -309,14 +310,14 @@ export default function Footer() {
 
           </div>
 
-          {/* =================================================
+          {/* =====================================================
               COPYRIGHT
-          ================================================= */}
+          ===================================================== */}
 
           <hr className="border-secondary" />
 
           <div className="text-center small text-secondary">
-            © {year} Veran Enterprise. All rights reserved.
+            © {year} Scholarise Enterprise. All rights reserved.
           </div>
 
         </div>

@@ -138,11 +138,18 @@ export default function Withdraw() {
 
       <div className="container py-5">
 
+        {/* PAGE HEADER */}
         <div className="text-center mb-5">
-          <h1 className="fw-bold">Withdraw Funds</h1>
+          <h1
+            className="fw-bold"
+            style={{ color: "#0f5132" }}
+          >
+            Withdraw Funds
+          </h1>
 
           <p className="text-muted mb-0">
-            Request a withdrawal from your Veran Enterprise wallet to your M-Pesa number.
+            Request a withdrawal from your Scholarise Enterprise
+            wallet to your M-Pesa number.
           </p>
         </div>
 
@@ -174,12 +181,16 @@ export default function Withdraw() {
           <div className="card-body p-4 p-md-5">
 
             <div className="mb-4">
-              <h4 className="fw-bold mb-1">
+              <h4
+                className="fw-bold mb-1"
+                style={{ color: "#0f5132" }}
+              >
                 Request Withdrawal
               </h4>
 
               <p className="text-muted mb-0">
-                Enter the amount and M-Pesa number where you want to receive your money.
+                Enter the amount and M-Pesa number where you want
+                to receive your money.
               </p>
             </div>
 
@@ -228,7 +239,8 @@ export default function Withdraw() {
                 />
 
                 <small className="text-muted">
-                  Automatically filled using your registered phone number. You can edit it if necessary.
+                  Automatically filled using your registered phone
+                  number. You can edit it if necessary.
                 </small>
               </div>
 
@@ -285,7 +297,10 @@ export default function Withdraw() {
                   <strong>Withdrawal Notice</strong>
 
                   <p className="mb-0 mt-1 small">
-                    Make sure the amount and M-Pesa phone number are correct before submitting your request. Withdrawal requests are reviewed and processed by Veran Enterprise.
+                    Make sure the amount and M-Pesa phone number
+                    are correct before submitting your request.
+                    Withdrawal requests are reviewed and processed
+                    by Scholarise Enterprise.
                   </p>
                 </div>
               </div>
@@ -300,7 +315,10 @@ export default function Withdraw() {
 
             <div className="d-flex justify-content-between align-items-center mb-4">
               <div>
-                <h4 className="fw-bold mb-1">
+                <h4
+                  className="fw-bold mb-1"
+                  style={{ color: "#0f5132" }}
+                >
                   Withdrawal History
                 </h4>
 
@@ -372,7 +390,9 @@ export default function Withdraw() {
                         </small>
 
                         <span
-                          className={`badge ${getStatusBadge(item.status)} px-3 py-2`}
+                          className={`badge ${getStatusBadge(
+                            item.status
+                          )} px-3 py-2`}
                         >
                           {formatStatus(item.status)}
                         </span>
@@ -424,12 +444,17 @@ export default function Withdraw() {
 
         {/* SECURITY NOTICE */}
         <div className="alert alert-light border rounded-4 mt-4">
-          <h6 className="fw-bold mb-2">
+          <h6
+            className="fw-bold mb-2"
+            style={{ color: "#0f5132" }}
+          >
             🔐 Wallet Security
           </h6>
 
           <p className="text-muted small mb-0">
-            Never share your password, PIN, or other account security information with anyone. Veran Enterprise will never ask you to disclose your M-Pesa PIN.
+            Never share your password, PIN, or other account
+            security information with anyone. Scholarise Enterprise
+            will never ask you to disclose your M-Pesa PIN.
           </p>
         </div>
 

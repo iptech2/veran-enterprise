@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "veran-enterprise-v1";
+const CACHE_NAME = "scholarise-enterprise-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

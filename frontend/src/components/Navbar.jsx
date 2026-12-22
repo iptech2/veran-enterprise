@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   Link,
@@ -44,19 +45,30 @@ export default function Navbar() {
   );
 
   // =====================================================
-  // VERAN WHATSAPP CHANNEL
+  // SCHOLARISE WHATSAPP CHANNEL
   // =====================================================
 
   const whatsappChannel =
     "https://whatsapp.com/channel/0029VbE1fZ50AgWFhmH4VO3e";
 
+  // =====================================================
+  // LOGOUT
+  // =====================================================
+
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    navigate("/");
+
+    setMenuOpen(false);
+
+    navigate("/", { replace: true });
   };
 
   const closeMenu = () => setMenuOpen(false);
+
+  // =====================================================
+  // ADMIN LINKS
+  // =====================================================
 
   const adminLinks = [
     {
@@ -105,6 +117,10 @@ export default function Navbar() {
       icon: <FaUser />,
     },
   ];
+
+  // =====================================================
+  // USER LINKS
+  // =====================================================
 
   const userLinks = [
     {
@@ -185,22 +201,18 @@ export default function Navbar() {
             className="navbar-brand fw-bold d-flex align-items-center gap-2"
           >
             <FaBuilding />
-            Veran Enterprise
+            Scholarise Enterprise
           </Link>
 
           {/* MOBILE MENU BUTTON */}
 
           <button
+            type="button"
             className="btn btn-outline-light d-lg-none"
-            onClick={() =>
-              setMenuOpen(!menuOpen)
-            }
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
           >
-            {menuOpen ? (
-              <FaTimes />
-            ) : (
-              <FaBars />
-            )}
+            {menuOpen ? <FaTimes /> : <FaBars />}
           </button>
 
           {/* =================================================
@@ -239,8 +251,6 @@ export default function Navbar() {
                   Contact
                 </NavLink>
 
-                {/* WHATSAPP CHANNEL */}
-
                 <a
                   href={whatsappChannel}
                   target="_blank"
@@ -270,8 +280,6 @@ export default function Navbar() {
                   </NavLink>
                 ))}
 
-                {/* WHATSAPP CHANNEL */}
-
                 <a
                   href={whatsappChannel}
                   target="_blank"
@@ -286,13 +294,13 @@ export default function Navbar() {
 
                 <div className="dropdown ms-3">
                   <button
+                    type="button"
                     className="btn btn-outline-light dropdown-toggle"
                     data-bs-toggle="dropdown"
+                    aria-expanded="false"
                   >
                     {user.fullName
-                      ? user.fullName
-                          .charAt(0)
-                          .toUpperCase()
+                      ? user.fullName.charAt(0).toUpperCase()
                       : "U"}
                   </button>
 
@@ -301,7 +309,7 @@ export default function Navbar() {
                     <li>
                       <Link
                         className="dropdown-item"
-                        to="/profile"
+                        to={user.role === "admin" ? "/admin/profile" : "/profile"}
                       >
                         Profile
                       </Link>
@@ -317,10 +325,16 @@ export default function Navbar() {
                     </li>
 
                     <li>
+                      <hr className="dropdown-divider" />
+                    </li>
+
+                    <li>
                       <button
+                        type="button"
                         className="dropdown-item text-danger"
                         onClick={logout}
                       >
+                        <FaSignOutAlt className="me-2" />
                         Logout
                       </button>
                     </li>
@@ -345,6 +359,7 @@ export default function Navbar() {
           top: 0,
           left: 0,
           width: 290,
+          maxWidth: "85vw",
           height: "100vh",
           zIndex: 1050,
           overflowY: "auto",
@@ -360,10 +375,9 @@ export default function Navbar() {
         <div className="d-flex justify-content-between align-items-center p-4 border-bottom">
 
           <div>
-
             <h5 className="fw-bold mb-0 d-flex align-items-center gap-2">
               <FaBuilding />
-              Veran Enterprise
+              Scholarise Enterprise
             </h5>
 
             {token && (
@@ -371,12 +385,13 @@ export default function Navbar() {
                 Welcome {user.fullName}
               </small>
             )}
-
           </div>
 
           <button
+            type="button"
             className="btn btn-outline-light btn-sm"
             onClick={closeMenu}
+            aria-label="Close navigation menu"
           >
             <FaTimes />
           </button>
@@ -385,12 +400,9 @@ export default function Navbar() {
 
         <div className="p-3">
 
-          {/* =================================================
-              AUTH LINKS
-          ================================================= */}
+          {/* AUTH LINKS */}
 
           {!token ? (
-
             <>
               <NavLink
                 to="/login"
@@ -410,12 +422,9 @@ export default function Navbar() {
                 Register
               </NavLink>
             </>
-
           ) : (
-
             <>
               {links.map((item) => (
-
                 <NavLink
                   key={item.path}
                   to={item.path}
@@ -434,23 +443,17 @@ export default function Navbar() {
 
                   {item.name}
                 </NavLink>
-
               ))}
             </>
-
           )}
 
-          {/* =================================================
-              INFORMATION
-          ================================================= */}
+          {/* INFORMATION */}
 
           <hr className="border-secondary my-4" />
 
           <h6 className="text-uppercase text-secondary mb-3">
             Information
           </h6>
-
-          {/* CONTACT */}
 
           <a
             href="mailto:veranenterprise@gmail.com"
@@ -459,8 +462,6 @@ export default function Navbar() {
             <FaEnvelope className="me-3" />
             Contact Us
           </a>
-
-          {/* WHATSAPP SUPPORT */}
 
           <a
             href="https://wa.me/qr/JSXNIJSUMUP7A1"
@@ -472,8 +473,6 @@ export default function Navbar() {
             WhatsApp Support
           </a>
 
-          {/* WHATSAPP CHANNEL */}
-
           <a
             href={whatsappChannel}
             target="_blank"
@@ -484,8 +483,6 @@ export default function Navbar() {
             WhatsApp Channel
           </a>
 
-          {/* ABOUT */}
-
           <NavLink
             to="/about"
             onClick={closeMenu}
@@ -494,8 +491,6 @@ export default function Navbar() {
             <FaInfoCircle className="me-3" />
             About
           </NavLink>
-
-          {/* FAQ */}
 
           <NavLink
             to="/faq"
@@ -506,8 +501,6 @@ export default function Navbar() {
             FAQ
           </NavLink>
 
-          {/* TERMS */}
-
           <NavLink
             to="/terms"
             onClick={closeMenu}
@@ -516,8 +509,6 @@ export default function Navbar() {
             <FaFileContract className="me-3" />
             Terms & Conditions
           </NavLink>
-
-          {/* PRIVACY */}
 
           <NavLink
             to="/privacy"
@@ -528,16 +519,14 @@ export default function Navbar() {
             Privacy Policy
           </NavLink>
 
-          {/* =================================================
-              LOGOUT
-          ================================================= */}
+          {/* LOGOUT */}
 
           {token && (
-
             <>
               <hr className="border-secondary my-4" />
 
               <button
+                type="button"
                 onClick={logout}
                 className="btn btn-danger w-100 d-flex justify-content-center align-items-center gap-2"
               >
@@ -545,7 +534,6 @@ export default function Navbar() {
                 Logout
               </button>
             </>
-
           )}
 
         </div>
@@ -553,7 +541,7 @@ export default function Navbar() {
         {/* SIDEBAR FOOTER */}
 
         <div className="text-center text-secondary small py-3 border-top">
-          © {new Date().getFullYear()} Veran Enterprise
+          © {new Date().getFullYear()} Scholarise Enterprise
         </div>
 
       </div>

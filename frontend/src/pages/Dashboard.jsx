@@ -699,7 +699,7 @@ export default function Dashboard() {
             <div className="col-md-8">
 
               <span className="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2 mb-2">
-                VERAN ENTERPRISE
+                SCHOLARISE ENTERPRISE
               </span>
 
               <h1 className="fw-bold mb-2">
@@ -797,11 +797,11 @@ export default function Dashboard() {
                   >
 
                     <small className="d-block opacity-75">
-                      Account Status
+                      Wallet Overview
                     </small>
 
                     <strong>
-                      ✓ Active
+                      Balance Available
                     </strong>
 
                   </div>
@@ -839,7 +839,7 @@ export default function Dashboard() {
               className="text-muted mx-auto mb-0"
               style={{ maxWidth: "750px" }}
             >
-              Veran offers two different investment
+              Scholarise offers two different investment
               structures. Standard packages return your
               principal and profit at maturity, while
               Growth Plus packages lock your principal
@@ -1042,7 +1042,7 @@ export default function Dashboard() {
                               }
                             )}
                           </strong>
-                          </div>
+                        </div>
 
                         <div className="d-flex justify-content-between mb-2">
                           <span>
@@ -1126,6 +1126,13 @@ export default function Dashboard() {
 
                     )}
 
+                    <small className="text-muted d-block mt-3">
+                      These figures are estimates based on
+                      the selected package settings. Actual
+                      amounts are subject to the applicable
+                      investment terms and backend calculations.
+                    </small>
+
                   </div>
                 )}
 
@@ -1195,21 +1202,50 @@ export default function Dashboard() {
                   "linear-gradient(135deg, #e7f1ff, #f5f9ff)",
               }}
             >
-              <h5 className="fw-bold mb-3">🟢 How Standard Investment Works</h5>
+              <h5 className="fw-bold mb-3">
+                🟢 How Standard Investment Works
+              </h5>
+
               <ol className="mb-3 ps-3">
-                <li className="mb-2"><strong>Choose:</strong> Select this package and enter an amount within the allowed range.</li>
-                <li className="mb-2"><strong>Invest:</strong> Your selected amount is deducted from your available wallet balance.</li>
-                <li className="mb-2"><strong>Earn:</strong> Your investment earns profit according to this package's <strong>30% ROI</strong>.</li>
-                <li className="mb-2"><strong>Wait:</strong> Keep the investment until the <strong>15-day</strong> investment period reaches maturity.</li>
-                <li><strong>Maturity:</strong> At maturity, your principal and earned profit are returned to your wallet.</li>
+                <li className="mb-2">
+                  <strong>Choose:</strong> Select this package and enter an amount within the allowed range.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Invest:</strong> Your selected amount is deducted from your available wallet balance.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Earn:</strong> Profit is calculated according to the selected package's configured ROI.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Wait:</strong> Keep the investment until the package's configured investment period reaches maturity.
+                </li>
+
+                <li>
+                  <strong>Maturity:</strong> At maturity, your principal and earned profit are returned to your wallet according to the applicable package terms.
+                </li>
               </ol>
+
               <div className="bg-white border rounded-3 p-3">
-                <div className="fw-bold mb-2">Example: Investing KES 1,000</div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Investment</span><strong>KES 1,000</strong></div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Estimated profit</span><strong>KES 300.00</strong></div>
-                <div className="d-flex justify-content-between pt-2"><span>At maturity</span><strong className="text-success">KES 1,300.00</strong></div>
+                <div className="fw-bold mb-2">
+                  Understanding Your Investment
+                </div>
+
+                <p className="text-muted small mb-0">
+                  The actual ROI, duration, investment limits
+                  and estimated profit depend on the selected
+                  package. Review the package card and the
+                  live investment estimate before confirming.
+                </p>
               </div>
-              <small className="text-muted d-block mt-2">Illustrative example based on the stated 30% ROI and 15-day duration. Actual returns depend on the package terms.</small>
+
+              <small className="text-muted d-block mt-2">
+                All displayed profit figures are estimates
+                and should not be interpreted as guaranteed
+                returns.
+              </small>
             </div>
 
             {standardPackages.length === 0 ? (
@@ -1282,26 +1318,76 @@ export default function Dashboard() {
                   "linear-gradient(135deg, #fff3cd, #fffaf0)",
               }}
             >
-              <h5 className="fw-bold mb-3">🔒 How Growth Plus / Locked Profit Works</h5>
+              <h5 className="fw-bold mb-3">
+                🔒 How Growth Plus / Locked Profit Works
+              </h5>
+
               <ol className="mb-3 ps-3">
-                <li className="mb-2"><strong>Choose:</strong> Select the Growth Plus package and enter an amount within its allowed range.</li>
-                <li className="mb-2"><strong>Invest:</strong> The investment amount is deducted from your wallet.</li>
-                <li className="mb-2"><strong>Principal is locked:</strong> Your original investment cannot be withdrawn during the investment period.</li>
-                <li className="mb-2"><strong>Daily profit:</strong> Profit accumulates as the investment progresses according to the package terms.</li>
-                <li className="mb-2"><strong>Profit checkpoints:</strong> Eligible profit becomes available on the configured withdrawal days.</li>
-                <li className="mb-2"><strong>Missed checkpoint:</strong> If you do not withdraw at an earlier checkpoint, eligible profit can accumulate for a later checkpoint.</li>
-                <li><strong>Maturity:</strong> When the investment reaches maturity, your original principal is automatically returned to your wallet.</li>
+                <li className="mb-2">
+                  <strong>Choose:</strong> Select the Growth Plus package and enter an amount within its allowed range.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Invest:</strong> The investment amount is deducted from your wallet.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Principal is locked:</strong> Your original investment cannot be withdrawn during the investment period.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Daily profit:</strong> Profit accumulates as the investment progresses according to the package terms.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Profit checkpoints:</strong> Eligible profit becomes available on the configured withdrawal days.
+                </li>
+
+                <li className="mb-2">
+                  <strong>Missed checkpoint:</strong> If you do not withdraw at an earlier checkpoint, eligible profit can accumulate for a later checkpoint.
+                </li>
+
+                <li>
+                  <strong>Maturity:</strong> When the investment reaches maturity, your original principal is automatically returned to your wallet.
+                </li>
               </ol>
+
               <div className="bg-white border rounded-3 p-3">
-                <div className="fw-bold mb-2">Example: Investing KES 1,000</div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Starting principal</span><strong>KES 1,000</strong></div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Duration</span><strong>30 Days</strong></div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Estimated total profit</span><strong>KES 600.00</strong></div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Illustrative daily profit</span><strong>KES 20.00</strong></div>
-                <div className="d-flex justify-content-between border-bottom py-2"><span>Principal during investment</span><strong className="text-warning">🔒 Locked</strong></div>
-                <div className="d-flex justify-content-between pt-2"><span>At maturity</span><strong className="text-success">Principal returned</strong></div>
+                <div className="fw-bold mb-2">
+                  Understanding Growth Plus
+                </div>
+
+                <p className="text-muted small mb-0">
+                  Your actual ROI, investment duration,
+                  estimated profit and daily profit depend
+                  on the selected Growth Plus package and
+                  its configured terms.
+                </p>
+
+                <hr />
+
+                <div className="d-flex justify-content-between py-2">
+                  <span>Principal during investment</span>
+                  <strong className="text-warning">
+                    🔒 Locked
+                  </strong>
+                </div>
+
+                <div className="d-flex justify-content-between pt-2">
+                  <span>Profit availability</span>
+                  <strong>
+                    Configured checkpoints
+                  </strong>
+                </div>
               </div>
-              <small className="text-muted d-block mt-2"><strong>Important:</strong> The daily profit shown above is an illustration based on the package ROI and duration. Your actual investment record will show the exact daily profit calculated by Veran.</small>
+
+              <small className="text-muted d-block mt-2">
+                <strong>Important:</strong> Daily profit
+                estimates and withdrawal availability are
+                subject to the selected package settings and
+                backend calculations. They are not guaranteed
+                returns.
+              </small>
             </div>
 
             {lockedPackages.length === 0 ? (
@@ -2454,7 +2540,7 @@ export default function Dashboard() {
 
                   <br />
 
-                  Veran Enterprise does not tolerate
+                  Scholarise Enterprise does not tolerate
                   false information, impersonation,
                   fraudulent transactions, or attempts
                   to obtain money through deception.

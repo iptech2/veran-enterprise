@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import api from "../services/api";
 import { Link, useNavigate } from "react-router-dom";
@@ -28,7 +29,6 @@ export default function Login() {
       return;
     }
 
-    // Detect whether the user entered an email or phone number.
     const isEmail = cleanIdentifier.includes("@");
 
     const loginData = {
@@ -49,11 +49,9 @@ export default function Login() {
         throw new Error("Invalid login response");
       }
 
-      // Save login session
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
 
-      // Redirect according to account role
       if (user.role === "admin") {
         navigate("/admin", { replace: true });
       } else {
@@ -65,7 +63,7 @@ export default function Login() {
 
       alert(
         err.response?.data?.message ||
-          "Login failed. Please check your phone number or email and password."
+        "Login failed. Please check your phone number or email and password."
       );
 
     } finally {
@@ -78,77 +76,171 @@ export default function Login() {
       <Navbar />
 
       <div
-        className="container d-flex justify-content-center align-items-center"
-        style={{ minHeight: "80vh" }}
+        className="container d-flex justify-content-center align-items-center py-5"
+        style={{
+          minHeight: "85vh",
+          backgroundColor: "#f8faf9",
+        }}
       >
         <div
-          className="card shadow p-4 border-0 rounded-4"
-          style={{ width: "360px", maxWidth: "100%" }}
+          className="card shadow-lg p-4 p-md-5 border-0 rounded-4"
+          style={{
+            width: "420px",
+            maxWidth: "100%",
+            borderTop: "4px solid #198754",
+          }}
         >
-          <h3 className="text-center mb-3 fw-bold">
-            Login
-          </h3>
+          <div className="text-center mb-4">
+            <div
+              className="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+              style={{
+                width: "70px",
+                height: "70px",
+                backgroundColor: "#e8f5e9",
+                color: "#198754",
+                fontSize: "30px",
+              }}
+            >
+              <i className="bi bi-person-lock"></i>
+            </div>
+
+            <h3 className="fw-bold mb-2">
+              Welcome Back
+            </h3>
+
+            <p
+              className="fw-semibold mb-2"
+              style={{ color: "#198754" }}
+            >
+              SCHOLARISE ENTERPRISE
+            </p>
+
+            <p className="text-muted small mb-0">
+              Sign in to access your account and dashboard.
+            </p>
+          </div>
 
           <form onSubmit={handleLogin}>
-            {/* Phone number or email */}
-            <input
-              type="text"
-              className="form-control mb-3"
-              placeholder="Phone Number (or Email Address)"
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              autoComplete="username"
-              required
-              disabled={loading}
-            />
+            {/* PHONE NUMBER OR EMAIL */}
 
-            {/* Password with show/hide */}
-            <div className="input-group mb-3">
+            <div className="mb-3">
+              <label className="form-label fw-semibold">
+                Phone Number or Email Address
+              </label>
+
               <input
-                type={showPassword ? "text" : "password"}
-                className="form-control"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
+                type="text"
+                className="form-control form-control-lg"
+                placeholder="Enter phone number or email"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                autoComplete="username"
                 required
                 disabled={loading}
               />
-
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={() => setShowPassword((prev) => !prev)}
-                disabled={loading}
-                aria-label={
-                  showPassword ? "Hide password" : "Show password"
-                }
-              >
-                {showPassword ? "🙈" : "👁️"}
-              </button>
             </div>
 
-            <button
-              type="submit"
-              className="btn btn-primary w-100 rounded-3"
-              disabled={loading}
-            >
-              {loading ? "Logging in..." : "Login"}
-            </button>
+            {/* PASSWORD */}
 
-            <div className="text-center mt-3">
-              <Link to="/forgot-password">
+            <div className="mb-3">
+              <label className="form-label fw-semibold">
+                Password
+              </label>
+
+              <div className="input-group">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  className="form-control form-control-lg"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                  disabled={loading}
+                />
+
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() =>
+                    setShowPassword((prev) => !prev)
+                  }
+                  disabled={loading}
+                  aria-label={
+                    showPassword
+                      ? "Hide password"
+                      : "Show password"
+                  }
+                >
+                  <i
+                    className={
+                      showPassword
+                        ? "bi bi-eye-slash"
+                        : "bi bi-eye"
+                    }
+                  ></i>
+                </button>
+              </div>
+            </div>
+
+            {/* FORGOT PASSWORD */}
+
+            <div className="text-end mb-4">
+              <Link
+                to="/forgot-password"
+                className="text-success text-decoration-none small fw-semibold"
+              >
                 Forgot Password?
               </Link>
             </div>
 
-            <div className="text-center mt-3">
-              Don't have an account?{" "}
-              <Link to="/register">
-                Sign up
+            {/* LOGIN BUTTON */}
+
+            <button
+              type="submit"
+              className="btn btn-success btn-lg w-100 rounded-3 fw-semibold"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <span
+                    className="spinner-border spinner-border-sm me-2"
+                    aria-hidden="true"
+                  ></span>
+                  Logging in...
+                </>
+              ) : (
+                <>
+                  <i className="bi bi-box-arrow-in-right me-2"></i>
+                  Login
+                </>
+              )}
+            </button>
+
+            {/* REGISTER */}
+
+            <div className="text-center mt-4">
+              <span className="text-muted">
+                Don't have an account?
+              </span>{" "}
+
+              <Link
+                to="/register"
+                className="text-success fw-bold text-decoration-none"
+              >
+                Create Account
               </Link>
             </div>
           </form>
+
+          <hr className="my-4" />
+
+          <div className="text-center">
+            <small className="text-muted">
+              <i className="bi bi-shield-lock me-1"></i>
+              Secure Account Access
+            </small>
+          </div>
         </div>
       </div>
     </>

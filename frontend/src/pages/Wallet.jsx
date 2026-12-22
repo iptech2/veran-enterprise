@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import api from "../services/api";
@@ -21,7 +22,6 @@ export default function Wallet() {
   const [loading, setLoading] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(false);
 
-  // STK unavailable popup
   const [showStkUnavailable, setShowStkUnavailable] = useState(false);
 
   // ==========================================
@@ -32,7 +32,6 @@ export default function Wallet() {
   const [manualLoading, setManualLoading] = useState(false);
   const [manualDeposits, setManualDeposits] = useState([]);
 
-  // Copy Till
   const [copiedTill, setCopiedTill] = useState(false);
 
   // ==========================================
@@ -70,8 +69,6 @@ export default function Wallet() {
   // LOAD DATA
   // ==========================================
   useEffect(() => {
-    // Prefill all M-Pesa fields with the phone number used during registration.
-    // The fields remain editable in case the user wants to use another number.
     try {
       const savedUser = JSON.parse(
         localStorage.getItem("user") || "{}"
@@ -180,13 +177,8 @@ export default function Wallet() {
   // MANUAL DEPOSIT
   // ==========================================
   const submitManualDeposit = async () => {
-    if (
-      !manualAmount ||
-      Number(manualAmount) <= 0
-    ) {
-      return alert(
-        "Please enter a valid deposit amount."
-      );
+    if (!manualAmount || Number(manualAmount) <= 0) {
+      return alert("Please enter a valid deposit amount.");
     }
 
     if (!manualPhone.trim()) {
@@ -225,27 +217,16 @@ export default function Wallet() {
   // WITHDRAWAL
   // ==========================================
   const withdraw = async () => {
-    if (
-      !withdrawAmount ||
-      Number(withdrawAmount) <= 0
-    ) {
-      return alert(
-        "Please enter a valid withdrawal amount."
-      );
+    if (!withdrawAmount || Number(withdrawAmount) <= 0) {
+      return alert("Please enter a valid withdrawal amount.");
     }
 
     if (!withdrawPhone.trim()) {
-      return alert(
-        "Please enter your M-Pesa phone number."
-      );
+      return alert("Please enter your M-Pesa phone number.");
     }
 
-    if (
-      Number(withdrawAmount) > Number(balance)
-    ) {
-      return alert(
-        "Insufficient wallet balance."
-      );
+    if (Number(withdrawAmount) > Number(balance)) {
+      return alert("Insufficient wallet balance.");
     }
 
     try {
@@ -292,20 +273,14 @@ export default function Wallet() {
   const getStatusText = (status) => {
     if (!status) return "Pending";
 
-    return (
-      status.charAt(0).toUpperCase() +
-      status.slice(1)
-    );
+    return status.charAt(0).toUpperCase() + status.slice(1);
   };
 
   return (
     <>
       <Navbar />
 
-      {/* ==========================================
-          PAGE
-      ========================================== */}
-
+      {/* PAGE */}
       <div
         style={{
           backgroundColor: "#f6f9f7",
@@ -314,10 +289,7 @@ export default function Wallet() {
       >
         <div className="container py-4 py-md-5">
 
-          {/* ==========================================
-              PAGE HEADER
-          ========================================== */}
-
+          {/* PAGE HEADER */}
           <div className="mb-4">
             <h2
               className="fw-bold mb-1"
@@ -331,10 +303,7 @@ export default function Wallet() {
             </p>
           </div>
 
-          {/* ==========================================
-              WALLET BALANCE
-          ========================================== */}
-
+          {/* WALLET BALANCE */}
           <div
             className="card border-0 shadow rounded-4 mb-5 overflow-hidden"
             style={{
@@ -344,24 +313,19 @@ export default function Wallet() {
             }}
           >
             <div className="card-body p-4 p-md-5">
-
               <div className="d-flex justify-content-between align-items-start">
-
                 <div>
-
                   <p className="mb-2 opacity-75">
                     Available Wallet Balance
                   </p>
 
                   <h1 className="fw-bold mb-2">
-                    KES{" "}
-                    {Number(balance).toLocaleString()}
+                    KES {Number(balance).toLocaleString()}
                   </h1>
 
                   <small className="opacity-75">
-                    Available funds in your Veran wallet
+                    Available funds in your Scholarise wallet
                   </small>
-
                 </div>
 
                 <div
@@ -369,36 +333,24 @@ export default function Wallet() {
                   style={{
                     width: "60px",
                     height: "60px",
-                    backgroundColor:
-                      "rgba(255,255,255,0.15)",
+                    backgroundColor: "rgba(255,255,255,0.15)",
                     fontSize: "28px",
                   }}
                 >
                   💰
                 </div>
-
               </div>
-
             </div>
           </div>
 
-          {/* ==========================================
-              DEPOSIT
-          ========================================== */}
-
+          {/* DEPOSIT */}
           <div
             className="card border-0 shadow-sm rounded-4 mb-5 overflow-hidden"
-            style={{
-              borderTop: "4px solid #198754",
-            }}
+            style={{ borderTop: "4px solid #198754" }}
           >
-
             <div className="card-body p-4 p-md-5">
-
               <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-
                 <div>
-
                   <h4
                     className="fw-bold mb-1"
                     style={{ color: "#0f5132" }}
@@ -407,27 +359,22 @@ export default function Wallet() {
                   </h4>
 
                   <p className="text-muted mb-0">
-                    Add money to your Veran Enterprise wallet.
+                    Add money to your Scholarise Enterprise wallet.
                   </p>
-
                 </div>
 
                 <span className="badge bg-warning text-dark px-3 py-2">
                   STK Temporarily Unavailable
                 </span>
-
               </div>
 
               <div className="row">
-
                 <div className="col-md-6 mb-3">
-
                   <label className="form-label fw-semibold">
                     Deposit Amount
                   </label>
 
                   <div className="input-group input-group-lg">
-
                     <span className="input-group-text">
                       KES
                     </span>
@@ -438,17 +385,12 @@ export default function Wallet() {
                       className="form-control"
                       placeholder="Enter amount"
                       value={amount}
-                      onChange={(e) =>
-                        setAmount(e.target.value)
-                      }
+                      onChange={(e) => setAmount(e.target.value)}
                     />
-
                   </div>
-
                 </div>
 
                 <div className="col-md-6 mb-3">
-
                   <label className="form-label fw-semibold">
                     M-Pesa Phone Number
                   </label>
@@ -458,30 +400,22 @@ export default function Wallet() {
                     className="form-control form-control-lg"
                     placeholder="2547XXXXXXXX"
                     value={phone}
-                    onChange={(e) =>
-                      setPhone(e.target.value)
-                    }
+                    onChange={(e) => setPhone(e.target.value)}
                   />
-
                 </div>
-
               </div>
 
               <div className="d-grid">
-
                 <button
                   type="button"
                   className="btn btn-success btn-lg rounded-3"
                   onClick={handleStkDeposit}
-                  disabled={
-                    loading || checkingPayment
-                  }
+                  disabled={loading || checkingPayment}
                 >
                   {checkingPayment
                     ? "Checking Payment..."
                     : "Deposit via M-Pesa STK"}
                 </button>
-
               </div>
 
               <div
@@ -491,46 +425,32 @@ export default function Wallet() {
                   color: "#664d03",
                 }}
               >
-
                 <div className="d-flex gap-2">
-
                   <span>⚠️</span>
 
                   <div>
-
                     <strong>
                       M-Pesa STK Push is temporarily unavailable
                     </strong>
 
                     <p className="mb-0 mt-1 small">
-                      You can still fund your wallet using
-                      the manual M-Pesa deposit option below.
+                      You can still fund your wallet using the
+                      manual M-Pesa deposit option below.
                     </p>
-
                   </div>
-
                 </div>
-
               </div>
-
             </div>
           </div>
-                    {/* ==========================================
-              MANUAL DEPOSIT
-          ========================================== */}
 
+          {/* MANUAL DEPOSIT */}
           <div
             id="manual-deposit"
             className="card border-0 shadow-sm rounded-4 mb-5 overflow-hidden"
-            style={{
-              borderTop: "4px solid #ffc107",
-            }}
+            style={{ borderTop: "4px solid #ffc107" }}
           >
-
             <div className="card-body p-4 p-md-5">
-
               <div className="mb-4">
-
                 <h4
                   className="fw-bold mb-1"
                   style={{ color: "#0f5132" }}
@@ -539,16 +459,12 @@ export default function Wallet() {
                 </h4>
 
                 <p className="text-muted mb-0">
-                  Pay using M-Pesa Buy Goods and Services,
-                  then submit your payment details below.
+                  Pay using M-Pesa Buy Goods and Services, then
+                  submit your payment details below.
                 </p>
-
               </div>
 
-              {/* ==========================================
-                  TILL PAYMENT CARD
-              ========================================== */}
-
+              {/* TILL PAYMENT CARD */}
               <div
                 className="rounded-4 p-4 mb-4 text-center"
                 style={{
@@ -557,7 +473,6 @@ export default function Wallet() {
                   color: "white",
                 }}
               >
-
                 <span
                   className="badge rounded-pill mb-2"
                   style={{
@@ -569,7 +484,7 @@ export default function Wallet() {
                 </span>
 
                 <p className="mb-1 opacity-75">
-                  Veran Enterprise Buy Goods & Services
+                  Scholarise Enterprise Buy Goods & Services
                 </p>
 
                 <h6 className="fw-semibold mb-2">
@@ -577,7 +492,6 @@ export default function Wallet() {
                 </h6>
 
                 <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap">
-
                   <h1 className="fw-bold mb-0">
                     {TILL_NUMBER}
                   </h1>
@@ -585,9 +499,7 @@ export default function Wallet() {
                   <button
                     type="button"
                     className={`btn ${
-                      copiedTill
-                        ? "btn-success"
-                        : "btn-light"
+                      copiedTill ? "btn-success" : "btn-light"
                     } px-4 rounded-pill fw-semibold`}
                     onClick={copyTillNumber}
                   >
@@ -595,19 +507,14 @@ export default function Wallet() {
                       ? "✓ Till Number Copied"
                       : "📋 Copy Till Number"}
                   </button>
-
                 </div>
 
                 <small className="d-block mt-3 opacity-75">
                   Tap the button above to copy the Till Number.
                 </small>
-
               </div>
 
-              {/* ==========================================
-                  PAYMENT INSTRUCTIONS
-              ========================================== */}
-
+              {/* PAYMENT INSTRUCTIONS */}
               <div
                 className="rounded-4 p-4 mb-4"
                 style={{
@@ -615,7 +522,6 @@ export default function Wallet() {
                   border: "1px solid #ffe69c",
                 }}
               >
-
                 <h6
                   className="fw-bold mb-3"
                   style={{ color: "#664d03" }}
@@ -624,7 +530,6 @@ export default function Wallet() {
                 </h6>
 
                 <ol className="mb-0">
-
                   <li className="mb-2">
                     Open <strong>M-Pesa</strong> on your phone.
                   </li>
@@ -634,15 +539,11 @@ export default function Wallet() {
                   </li>
 
                   <li className="mb-2">
-                    Select{" "}
-                    <strong>
-                      Buy Goods and Services
-                    </strong>.
+                    Select <strong>Buy Goods and Services</strong>.
                   </li>
 
                   <li className="mb-2">
-                    Enter Till Number{" "}
-                    <strong>{TILL_NUMBER}</strong>.
+                    Enter Till Number <strong>{TILL_NUMBER}</strong>.
                   </li>
 
                   <li className="mb-2">
@@ -654,28 +555,20 @@ export default function Wallet() {
                   </li>
 
                   <li>
-                    Return here and submit the amount and
-                    phone number used for the payment.
+                    Return here and submit the amount and phone
+                    number used for the payment.
                   </li>
-
                 </ol>
-
               </div>
 
-              {/* ==========================================
-                  MANUAL DEPOSIT FORM
-              ========================================== */}
-
+              {/* MANUAL DEPOSIT FORM */}
               <div className="row">
-
                 <div className="col-md-6 mb-3">
-
                   <label className="form-label fw-semibold">
                     Deposit Amount
                   </label>
 
                   <div className="input-group input-group-lg">
-
                     <span className="input-group-text">
                       KES
                     </span>
@@ -686,19 +579,12 @@ export default function Wallet() {
                       className="form-control"
                       placeholder="Enter amount paid"
                       value={manualAmount}
-                      onChange={(e) =>
-                        setManualAmount(
-                          e.target.value
-                        )
-                      }
+                      onChange={(e) => setManualAmount(e.target.value)}
                     />
-
                   </div>
-
                 </div>
 
                 <div className="col-md-6 mb-3">
-
                   <label className="form-label fw-semibold">
                     M-Pesa Phone Used
                   </label>
@@ -708,24 +594,16 @@ export default function Wallet() {
                     className="form-control form-control-lg"
                     placeholder="2547XXXXXXXX"
                     value={manualPhone}
-                    onChange={(e) =>
-                      setManualPhone(
-                        e.target.value
-                      )
-                    }
+                    onChange={(e) => setManualPhone(e.target.value)}
                   />
 
                   <small className="text-muted">
-                    Enter the phone number that made
-                    the M-Pesa payment.
+                    Enter the phone number that made the M-Pesa payment.
                   </small>
-
                 </div>
-
               </div>
 
               <div className="d-grid">
-
                 <button
                   type="button"
                   className="btn btn-primary btn-lg rounded-3"
@@ -740,7 +618,6 @@ export default function Wallet() {
                     ? "Submitting Deposit..."
                     : "Submit Manual Deposit"}
                 </button>
-
               </div>
 
               <div
@@ -750,35 +627,23 @@ export default function Wallet() {
                   color: "#0f5132",
                 }}
               >
-
-                <strong>
-                  Important:
-                </strong>
+                <strong>Important:</strong>
 
                 <p className="mb-0 mt-1 small">
-                  Your wallet will be credited after the
-                  payment has been reviewed and approved.
-                  Please make sure the amount and phone
-                  number you submit match your M-Pesa payment.
+                  Your wallet will be credited after the payment
+                  has been reviewed and approved. Please make sure
+                  the amount and phone number you submit match your
+                  M-Pesa payment.
                 </p>
-
               </div>
-
             </div>
           </div>
 
-          {/* ==========================================
-              DEPOSIT HISTORY
-          ========================================== */}
-
+          {/* DEPOSIT HISTORY */}
           <div className="card border-0 shadow-sm rounded-4 mb-5">
-
             <div className="card-body p-4 p-md-5">
-
               <div className="d-flex justify-content-between align-items-center mb-4">
-
                 <div>
-
                   <h4
                     className="fw-bold mb-1"
                     style={{ color: "#0f5132" }}
@@ -789,22 +654,16 @@ export default function Wallet() {
                   <p className="text-muted mb-0">
                     Track your manual deposit requests.
                   </p>
-
                 </div>
 
                 <span className="badge bg-light text-dark border px-3 py-2">
                   {manualDeposits.length}{" "}
-                  {manualDeposits.length === 1
-                    ? "Request"
-                    : "Requests"}
+                  {manualDeposits.length === 1 ? "Request" : "Requests"}
                 </span>
-
               </div>
 
               {manualDeposits.length === 0 ? (
-
                 <div className="text-center py-5">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                     style={{
@@ -822,45 +681,30 @@ export default function Wallet() {
                   </h6>
 
                   <p className="text-muted small mb-0">
-                    Your manual deposit requests will
-                    appear here.
+                    Your manual deposit requests will appear here.
                   </p>
-
                 </div>
-
               ) : (
-
                 manualDeposits.map((item) => (
-
                   <div
                     key={item._id}
                     className="border rounded-4 p-3 p-md-4 mb-3"
                   >
-
                     <div className="row g-3">
-
                       <div className="col-md-4">
-
                         <small className="text-muted d-block">
                           Amount
                         </small>
 
                         <h5
                           className="fw-bold mb-0"
-                          style={{
-                            color: "#198754",
-                          }}
+                          style={{ color: "#198754" }}
                         >
-                          KES{" "}
-                          {Number(
-                            item.amount
-                          ).toLocaleString()}
+                          KES {Number(item.amount).toLocaleString()}
                         </h5>
-
                       </div>
 
                       <div className="col-md-4">
-
                         <small className="text-muted d-block">
                           M-Pesa Phone
                         </small>
@@ -868,11 +712,9 @@ export default function Wallet() {
                         <p className="fw-semibold mb-0">
                           {item.phone || "-"}
                         </p>
-
                       </div>
 
                       <div className="col-md-4">
-
                         <small className="text-muted d-block mb-1">
                           Status
                         </small>
@@ -884,19 +726,15 @@ export default function Wallet() {
                         >
                           {getStatusText(item.status)}
                         </span>
-
                       </div>
-
                     </div>
 
                     <hr />
 
                     <div className="row g-2 small">
-
                       <div className="col-md-4">
                         <strong>Till:</strong>{" "}
-                        {item.tillNumber ||
-                          TILL_NUMBER}
+                        {item.tillNumber || TILL_NUMBER}
                       </div>
 
                       <div className="col-md-4">
@@ -907,55 +745,33 @@ export default function Wallet() {
                       <div className="col-md-4">
                         <strong>Date:</strong>{" "}
                         {item.createdAt
-                          ? new Date(
-                              item.createdAt
-                            ).toLocaleString()
+                          ? new Date(item.createdAt).toLocaleString()
                           : "-"}
                       </div>
-
                     </div>
 
                     {item.adminNote && (
-
                       <div
                         className="rounded-3 p-3 mt-3 small"
-                        style={{
-                          backgroundColor: "#f8f9fa",
-                        }}
+                        style={{ backgroundColor: "#f8f9fa" }}
                       >
-
-                        <strong>
-                          Admin Note:
-                        </strong>{" "}
+                        <strong>Admin Note:</strong>{" "}
                         {item.adminNote}
-
                       </div>
-
                     )}
-
                   </div>
-
                 ))
-
               )}
-
             </div>
           </div>
-                    {/* ==========================================
-              WITHDRAWAL
-          ========================================== */}
 
+          {/* WITHDRAWAL */}
           <div
             className="card border-0 shadow-sm rounded-4 mb-5 overflow-hidden"
-            style={{
-              borderTop: "4px solid #dc3545",
-            }}
+            style={{ borderTop: "4px solid #dc3545" }}
           >
-
             <div className="card-body p-4 p-md-5">
-
               <div className="mb-4">
-
                 <h4
                   className="fw-bold mb-1"
                   style={{ color: "#842029" }}
@@ -964,22 +780,18 @@ export default function Wallet() {
                 </h4>
 
                 <p className="text-muted mb-0">
-                  Request a withdrawal from your wallet
-                  to your M-Pesa number.
+                  Request a withdrawal from your wallet to your
+                  M-Pesa number.
                 </p>
-
               </div>
 
               <div className="row">
-
                 <div className="col-md-6 mb-3">
-
                   <label className="form-label fw-semibold">
                     Withdrawal Amount
                   </label>
 
                   <div className="input-group input-group-lg">
-
                     <span className="input-group-text">
                       KES
                     </span>
@@ -990,26 +802,16 @@ export default function Wallet() {
                       className="form-control"
                       placeholder="Enter amount"
                       value={withdrawAmount}
-                      onChange={(e) =>
-                        setWithdrawAmount(
-                          e.target.value
-                        )
-                      }
+                      onChange={(e) => setWithdrawAmount(e.target.value)}
                     />
-
                   </div>
 
                   <small className="text-muted">
-                    Available: KES{" "}
-                    {Number(
-                      balance
-                    ).toLocaleString()}
+                    Available: KES {Number(balance).toLocaleString()}
                   </small>
-
                 </div>
 
                 <div className="col-md-6 mb-3">
-
                   <label className="form-label fw-semibold">
                     M-Pesa Phone Number
                   </label>
@@ -1019,24 +821,17 @@ export default function Wallet() {
                     className="form-control form-control-lg"
                     placeholder="2547XXXXXXXX"
                     value={withdrawPhone}
-                    onChange={(e) =>
-                      setWithdrawPhone(
-                        e.target.value
-                      )
-                    }
+                    onChange={(e) => setWithdrawPhone(e.target.value)}
                   />
 
                   <small className="text-muted">
-                    Enter the M-Pesa number where you
-                    want to receive the withdrawal.
+                    Enter the M-Pesa number where you want to receive
+                    the withdrawal.
                   </small>
-
                 </div>
-
               </div>
 
               <div className="d-grid mt-2">
-
                 <button
                   type="button"
                   className="btn btn-danger btn-lg rounded-3"
@@ -1047,31 +842,21 @@ export default function Wallet() {
                     ? "Submitting Withdrawal..."
                     : "Request Withdrawal"}
                 </button>
-
               </div>
 
               <div className="alert alert-warning border-0 rounded-3 mt-4 mb-0">
-
-                <strong>
-                  Withdrawal Notice
-                </strong>
+                <strong>Withdrawal Notice</strong>
 
                 <p className="mb-0 mt-1 small">
-                  Withdrawal requests are reviewed and
-                  processed by Veran Enterprise. Please
-                  verify the amount and M-Pesa number
-                  before submitting.
+                  Withdrawal requests are reviewed and processed
+                  by Scholarise Enterprise. Please verify the
+                  amount and M-Pesa number before submitting.
                 </p>
-
               </div>
-
             </div>
           </div>
 
-          {/* ==========================================
-              SECURITY
-          ========================================== */}
-
+          {/* SECURITY */}
           <div
             className="rounded-4 p-4 mb-4"
             style={{
@@ -1079,15 +864,12 @@ export default function Wallet() {
               border: "1px solid #c8e6c9",
             }}
           >
-
             <div className="d-flex gap-3">
-
               <div style={{ fontSize: "25px" }}>
                 🔐
               </div>
 
               <div>
-
                 <h6
                   className="fw-bold mb-1"
                   style={{ color: "#0f5132" }}
@@ -1096,33 +878,21 @@ export default function Wallet() {
                 </h6>
 
                 <p className="mb-0 small text-muted">
-                  Keep your account information accurate
-                  and secure. Deposit and withdrawal
-                  transactions may be reviewed to help
-                  protect users and prevent fraudulent
-                  activity.
+                  Keep your account information accurate and secure.
+                  Deposit and withdrawal transactions may be reviewed
+                  to help protect users and prevent fraudulent activity.
                 </p>
-
               </div>
-
             </div>
-
           </div>
 
         </div>
       </div>
 
-      {/* ==========================================
-          PAYMENT PARTNERS
-      ========================================== */}
-
-      <div
-        className="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden"
-      >
+      {/* PAYMENT PARTNERS */}
+      <div className="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
         <div className="card-body p-4">
-
           <div className="text-center mb-4">
-
             <h5
               className="fw-bold mb-1"
               style={{ color: "#0f5132" }}
@@ -1131,20 +901,16 @@ export default function Wallet() {
             </h5>
 
             <p className="text-muted small mb-0">
-              Convenient payment services supported by Veran Enterprise.
+              Convenient payment services supported by Scholarise Enterprise.
             </p>
-
           </div>
 
           <div className="row g-3 justify-content-center">
-
             {/* M-PESA */}
             <div className="col-6 col-sm-4 col-md-2">
               <div
                 className="border rounded-4 p-3 bg-white text-center h-100 d-flex align-items-center justify-content-center"
-                style={{
-                  minHeight: "90px",
-                }}
+                style={{ minHeight: "90px" }}
               >
                 <img
                   src="/partners/mpesa.png"
@@ -1163,9 +929,7 @@ export default function Wallet() {
             <div className="col-6 col-sm-4 col-md-2">
               <div
                 className="border rounded-4 p-3 bg-white text-center h-100 d-flex align-items-center justify-content-center"
-                style={{
-                  minHeight: "90px",
-                }}
+                style={{ minHeight: "90px" }}
               >
                 <img
                   src="/partners/airtel-money.png"
@@ -1184,9 +948,7 @@ export default function Wallet() {
             <div className="col-6 col-sm-4 col-md-2">
               <div
                 className="border rounded-4 p-3 bg-white text-center h-100 d-flex align-items-center justify-content-center"
-                style={{
-                  minHeight: "90px",
-                }}
+                style={{ minHeight: "90px" }}
               >
                 <img
                   src="/partners/pesapal.png"
@@ -1205,9 +967,7 @@ export default function Wallet() {
             <div className="col-6 col-sm-4 col-md-2">
               <div
                 className="border rounded-4 p-3 bg-white text-center h-100 d-flex align-items-center justify-content-center"
-                style={{
-                  minHeight: "90px",
-                }}
+                style={{ minHeight: "90px" }}
               >
                 <img
                   src="/partners/visa.png"
@@ -1226,9 +986,7 @@ export default function Wallet() {
             <div className="col-6 col-sm-4 col-md-2">
               <div
                 className="border rounded-4 p-3 bg-white text-center h-100 d-flex align-items-center justify-content-center"
-                style={{
-                  minHeight: "90px",
-                }}
+                style={{ minHeight: "90px" }}
               >
                 <img
                   src="/partners/mastercard.png"
@@ -1242,7 +1000,6 @@ export default function Wallet() {
                 />
               </div>
             </div>
-
           </div>
 
           <div
@@ -1262,21 +1019,16 @@ export default function Wallet() {
 
                 <p className="mb-0 mt-1 text-muted">
                   Payment options may vary depending on the services
-                  currently enabled on the Veran Enterprise platform.
+                  currently enabled on the Scholarise Enterprise platform.
                 </p>
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* ==========================================
-          STK UNAVAILABLE MODAL
-      ========================================== */}
-
+      {/* STK UNAVAILABLE MODAL */}
       {showStkUnavailable && (
-
         <div
           className="modal d-block"
           tabIndex="-1"
@@ -1284,13 +1036,9 @@ export default function Wallet() {
             backgroundColor: "rgba(0,0,0,0.65)",
           }}
         >
-
           <div className="modal-dialog modal-dialog-centered">
-
             <div className="modal-content border-0 shadow-lg rounded-4">
-
               <div className="modal-header border-0 px-4 pt-4">
-
                 <h5
                   className="modal-title fw-bold"
                   style={{ color: "#0f5132" }}
@@ -1301,17 +1049,12 @@ export default function Wallet() {
                 <button
                   type="button"
                   className="btn-close"
-                  onClick={() =>
-                    setShowStkUnavailable(false)
-                  }
+                  onClick={() => setShowStkUnavailable(false)}
                 />
-
               </div>
 
               <div className="modal-body px-4">
-
                 <div className="text-center mb-4">
-
                   <div
                     className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                     style={{
@@ -1329,14 +1072,12 @@ export default function Wallet() {
                   </h5>
 
                   <p className="text-muted mb-0">
-                    We're currently making improvements
-                    to our M-Pesa payment service.
+                    We're currently making improvements to our
+                    M-Pesa payment service.
                   </p>
-
                 </div>
 
                 {/* MODAL TILL */}
-
                 <div
                   className="rounded-4 p-4 text-center mb-4"
                   style={{
@@ -1345,7 +1086,6 @@ export default function Wallet() {
                     color: "white",
                   }}
                 >
-
                   <small className="opacity-75">
                     You can still deposit manually using
                   </small>
@@ -1361,17 +1101,12 @@ export default function Wallet() {
                   <button
                     type="button"
                     className={`btn ${
-                      copiedTill
-                        ? "btn-success"
-                        : "btn-light"
+                      copiedTill ? "btn-success" : "btn-light"
                     } rounded-pill px-4 fw-semibold`}
                     onClick={copyTillNumber}
                   >
-                    {copiedTill
-                      ? "✓ Copied"
-                      : "📋 Copy Till Number"}
+                    {copiedTill ? "✓ Copied" : "📋 Copy Till Number"}
                   </button>
-
                 </div>
 
                 <h6
@@ -1382,28 +1117,18 @@ export default function Wallet() {
                 </h6>
 
                 <ol className="small">
+                  <li className="mb-2">Open M-Pesa.</li>
 
                   <li className="mb-2">
-                    Open M-Pesa.
+                    Select <strong>Lipa na M-Pesa</strong>.
                   </li>
 
                   <li className="mb-2">
-                    Select{" "}
-                    <strong>
-                      Lipa na M-Pesa
-                    </strong>.
+                    Select <strong>Buy Goods and Services</strong>.
                   </li>
 
                   <li className="mb-2">
-                    Select{" "}
-                    <strong>
-                      Buy Goods and Services
-                    </strong>.
-                  </li>
-
-                  <li className="mb-2">
-                    Enter Till Number{" "}
-                    <strong>{TILL_NUMBER}</strong>.
+                    Enter Till Number <strong>{TILL_NUMBER}</strong>.
                   </li>
 
                   <li className="mb-2">
@@ -1415,16 +1140,12 @@ export default function Wallet() {
                   </li>
 
                   <li>
-                    Submit the payment details under
-                    Manual Deposit.
+                    Submit the payment details under Manual Deposit.
                   </li>
-
                 </ol>
-
               </div>
 
               <div className="modal-footer border-0 px-4 pb-4">
-
                 <button
                   type="button"
                   className="btn btn-success rounded-3 px-4"
@@ -1436,21 +1157,14 @@ export default function Wallet() {
                 <button
                   type="button"
                   className="btn btn-light rounded-3"
-                  onClick={() =>
-                    setShowStkUnavailable(false)
-                  }
+                  onClick={() => setShowStkUnavailable(false)}
                 >
                   Maybe Later
                 </button>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       )}
     </>
   );

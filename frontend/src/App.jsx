@@ -54,37 +54,28 @@ import ActivityPopup from "./components/ActivityPopup";
 function App() {
   return (
     <Router>
-      {/* VERAN PWA INSTALLATION BANNER */}
+      {/* SCHOLARISE PWA INSTALLATION BANNER */}
       <InstallPrompt />
 
-      {/* RANDOM SIMULATED ACTIVITY NOTIFICATIONS */}
+      {/* ACTIVITY NOTIFICATIONS */}
       <ActivityPopup />
 
       <Routes>
         {/* ================= PUBLIC ================= */}
 
         <Route path="/" element={<Home />} />
-
         <Route path="/about" element={<About />} />
-
         <Route path="/contact" element={<Contact />} />
-
         <Route path="/faq" element={<FAQ />} />
-
         <Route path="/terms" element={<Terms />} />
-
         <Route path="/privacy" element={<Privacy />} />
 
         {/* ================= AUTH ================= */}
 
         <Route path="/login" element={<Login />} />
-
         <Route path="/register" element={<Register />} />
-
         <Route path="/verify/:token" element={<VerifyEmail />} />
-
         <Route path="/forgot-password" element={<ForgotPassword />} />
-
         <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* ================= USER ================= */}
